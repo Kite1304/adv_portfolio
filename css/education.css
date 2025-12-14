@@ -1,0 +1,201 @@
+/* Match About-style big headers for these sections */
+#education-tour .section-title span,
+#projects .section-title span,
+#contact .section-title span {
+  display: none;
+}
+
+#education-tour .section-title,
+#projects .section-title,
+#contact .section-title {
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#education-tour .section-header,
+#projects .section-header,
+#contact .section-header {
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+  width: fit-content;
+  margin-top: 0px;
+  margin-left: 20px;
+}
+
+/* Move title up */
+.section-header {
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+  width: fit-content;
+
+  margin-left: 20px;
+  margin-top: -50px;     /* ← same lift as Educational Tour */
+  margin-bottom: 80px;  /* ← same spacing before content */
+}
+
+.edu-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+@media (min-width: 900px) {
+  .edu-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.edu-item {
+  position: relative;
+  padding: 22px 26px;
+  min-height: 110px;
+
+  border-radius: var(--radius-lg);
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.7);
+}
+
+.edu-year {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+  margin-bottom: 15px;
+}
+
+.edu-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* Popout button */
+.edu-popout {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.edu-popout img {
+  width: 26px;
+  height: 26px;
+  opacity: 0.7;
+}
+
+.edu-popout:hover img {
+  opacity: 1;
+}
+
+/* =========================
+   EDU POPOUT BUTTON (BIGGER + HOVER ANIMATION)
+   ========================= */
+
+.edu-item{
+  position: relative; /* keep this so absolute button works */
+}
+
+.edu-popout{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 54px;           /* ✅ bigger click area */
+  height: 54px;
+  border-radius: 16px;
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+
+  display: grid;
+  place-items: center;
+
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.edu-popout img{
+  width: 28px;           /* ✅ bigger icon */
+  height: 28px;
+  opacity: 0.9;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+/* Hover animation */
+.edu-popout:hover{
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.edu-popout:hover img{
+  transform: rotate(-6deg) scale(1.08);
+  opacity: 1;
+}
+
+/* Click feel */
+.edu-popout:active{
+  transform: translateY(0) scale(0.98);
+}
+
+.edu-popout {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(148,163,184,0.18);
+  cursor: pointer;
+
+  transition: 
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.edu-popout img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+  transition: transform 0.25s ease;
+}
+
+.edu-popout:hover {
+  background: rgba(56,189,248,0.12);
+  box-shadow: 0 0 18px rgba(56,189,248,0.35);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.edu-popout:hover img {
+  transform: rotate(-8deg) scale(1.1);
+  opacity: 1;
+}
+
+.edu-item {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.edu-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(15,23,42,0.85);
+}
+
+.edu-year {
+  letter-spacing: 0.22em;
+  color: #93c5fd;
+}
+

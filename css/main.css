@@ -1,0 +1,321 @@
+@import url("./variables.css");
+@import url("./reset.css");
+@import url("./layout.css");
+
+@import url("./navbar.css");
+@import url("./hero.css");
+
+@import url("./about.css");
+@import url("./education.css");
+@import url("./projects.css");
+@import url("./contact.css");
+
+@import url("./modal.css");
+@import url("./animations.css");
+
+/* ===== GLOBAL RESPONSIVE / SAFETY RULES ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { width: 100%; overflow-x: hidden; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+
+/* Keep EDU tour position */
+#education-tour .section-header{
+  margin-top: -50px;
+  margin-bottom: 70px;
+}
+
+/* About should be moved up, but not as much */
+#about .section-header{
+  margin-top: 5px;   /* try -10px to -20px */
+}
+
+/* Certifications can match EDU or slightly less */
+#projects .section-header{
+  margin-top: 50px;   /* or -40px if you want */
+}
+
+/* Certifications: stop vertical-centering and align content like Educational Tour */
+#projects.full-section{
+  justify-content: flex-start;  /* if .full-section is flex */
+}
+
+/* Move ONLY the Certifications title/header up like EDU Tour */
+#projects .section-header{
+  margin-top: 65px !important;
+  margin-bottom: 50px; /* same spacing as EDU Tour */
+}
+
+/* ===== Make section borders visible even on dark gradients ===== */
+.full-section {
+  /* keep your current background if you want */
+  border: 1px solid rgba(148,163,184,0.18);
+
+  /* adds a second "border" that stays visible on similar backgrounds */
+  outline: 1px solid rgba(56,189,248,0.10);
+  outline-offset: 1px;
+
+  /* adds an inner stroke for extra separation */
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.04),
+    0 18px 50px rgba(0,0,0,0.35);
+}
+
+/* Optional: make the border a bit stronger on hover/focus sections */
+.full-section:hover {
+  border-color: rgba(56,189,248,0.25);
+  outline-color: rgba(56,189,248,0.16);
+}
+
+.full-section {
+  background-clip: padding-box;
+}
+
+/* Remove the section border/outline ONLY on Hero + Contact */
+#hero.full-section,
+#contact.full-section{
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ===== CONTACT (centered, pill buttons with icons) ===== */
+#contact.contact-section{
+  display: flex;
+  align-items: center;
+}
+
+#contact .contact-wrap{
+  width: min(980px, 92vw);
+  margin: 0 auto;
+  text-align: center;
+}
+
+#contact .contact-title{
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#contact .contact-underline{
+  width: 90px;
+  height: 2px;
+  margin: 14px auto 16px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+#contact .contact-subtitle{
+  margin: 0 0 26px;
+  font-size: 16px;
+  color: rgba(226, 232, 240, 0.75);
+}
+
+#contact .contact-actions{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#contact .contact-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 18px;
+  border-radius: 999px;
+
+  color: rgba(226, 232, 240, 0.85);
+  text-decoration: none;
+
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+#contact .contact-pill:hover{
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.08);
+  box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+}
+
+#contact .contact-icon{
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+/* Bigger cert titles (only inside Certifications section) */
+#projects .project-title{
+  font-size: 16px;        /* try 17px if you want bolder */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  text-align: center;
+  color: #e5e7eb;
+}
+
+#projects .project-card{
+  align-items: center; /* centers the title block horizontally */
+}
+
+/* ===== MOBILE / TABLET RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .content-wrapper{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-media{ justify-self: center; }
+  .about-img{ width: min(320px, 90vw); }
+
+  .projects-grid{ grid-template-columns: 1fr; }
+  .edu-timeline{ grid-template-columns: 1fr; }
+
+  .section-title{ font-size: 24px; }
+}
+
+@media (max-width: 700px){
+  .nav-links-main{
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+}
+
+/* ===== HAMBURGER BUTTON ===== */
+.nav-toggle{
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(148,163,184,0.18);
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  cursor: pointer;
+
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nav-toggle span{
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: rgba(226,232,240,0.9);
+  border-radius: 999px;
+}
+
+/* ===== MOBILE NAV ===== */
+@media (max-width: 800px){
+  .nav-toggle{ display: inline-flex; }
+
+  /* hide links by default on mobile */
+  .nav-links-main{
+    display: none;
+    position: absolute;
+    top: 70px;           /* adjust if your nav height differs */
+    right: 18px;
+    width: min(260px, 90vw);
+    padding: 12px;
+
+    border-radius: 16px;
+    border: 1px solid rgba(148,163,184,0.18);
+    background: rgba(15,23,42,0.92);
+    backdrop-filter: blur(10px);
+
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* show when open */
+  .nav-links-main.is-open{
+    display: flex;
+  }
+}
+
+/* hamburger button */
+.nav-toggle{
+  display: none; /* (keep if you already hide it on desktop) */
+}
+
+/* show it on small screens */
+@media (max-width: 900px){
+  .nav-toggle{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* ✅ centers the group */
+    align-items: center;
+    gap: 6px;                  /* ✅ controls spacing between lines */
+  }
+}
+
+/* each line */
+.nav-toggle span{
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+}
+
+.top-nav{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.page{
+  padding-top: 90px; /* adjust if needed */
+}
+
+section {
+  scroll-margin-top: 90px; /* ✅ fixes anchor jumps */
+}
+
+@media (max-width: 900px) {
+  section {
+    padding-top: 100px; /* pushes content below fixed nav */
+  }
+}
+
+:root{
+  --nav-h: 90px; /* desktop nav height */
+}
+
+/* smaller nav height on phones */
+@media (max-width: 900px){
+  :root{ --nav-h: 78px; }
+}
+
+/* anchor fix for ALL sections */
+section, header{
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+
+/* push ALL content below the fixed navbar (but only once, not per section) */
+.page{
+  padding-top: var(--nav-h);
+}
+
+.top-nav{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}

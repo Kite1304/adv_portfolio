@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kit's Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="top-nav">
+  <div class="nav-inner">
+    <!-- CLICKABLE LOGO: GOES TO HERO / HOME -->
+    <a href="#hero" class="nav-left" id="logo-link">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">&lt;Kite/&gt;</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <!-- NAV LINKS -->
+      <div class="nav-links-main" id="navMenu">
+        <a href="#about" class="nav-link" id="about-link">About</a>
+        <a href="#education-tour" class="nav-link">Educational Tour</a>
+        <a href="#projects" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- HAMBURGER BUTTON (shows on small screens via CSS) -->
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+  <div class="page">
+    <!-- ========== HERO / GREETING (FULL PAGE) ========== -->
+    <header id="hero" class="full-section">
+      <div class="hero-main">
+        <div class="hero-text">
+          <h1><span>Hi, I'm Keith Haven Deocariza</span></h1>
+          <p class="hero-subtitle">3RD YEAR BSIT STUDENT</p>
+          <div class="hero-code-row">
+            <span>&lt;html/&gt;</span>
+            <span>&lt;css/&gt;</span>
+            <span>&lt;js/&gt;</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="full-section">
+        <div class="section-header reveal">
+          <div class="section-title">
+            <span></span> About Me
+          </div>
+        </div>
+
+        <div class="content-wrapper">
+          <p class="about-text reveal">
+            I’m an aspiring frontend developer and UI/UX enthusiast who enjoys crafting clean, modern interfaces with a strong focus on usability and visual clarity. I’m constantly learning and exploring new ideas to grow both technically and creatively.
+          </p>
+
+          <div class="about-media reveal">
+            <img class="about-img" src="images/waaaa.jpg" alt="Photo of Keith Haven Deocariza" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== EDUCATIONAL TOUR (FULL PAGE) ========== -->
+      <section id="education-tour" class="full-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span></span> Educational Tour
+          </div>
+        </div>
+
+        <div class="edu-timeline">
+          <div class="edu-item">
+            <div class="edu-year">November 12, 2025</div>
+            <div class="edu-title">UP BUSINESS INCUBATOR FOR IT</div>
+            <button class="edu-popout" type="button" data-modal="upbi" aria-label="Open details">
+              <img src="images/popout.png" alt="">
+            </button>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-year">November 13, 2025</div>
+            <div class="edu-title">RIVAN IT CEBU</div>
+            <button class="edu-popout" type="button" data-modal="rivan" aria-label="Open details">
+              <img src="images/popout.png" alt="">
+            </button>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-year">November 13, 2025</div>
+            <div class="edu-title">DYNATA PHILIPPINES INC.</div>
+            <button class="edu-popout" type="button" data-modal="dynata" aria-label="Open details">
+              <img src="images/popout.png" alt="">
+            </button>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-year">November 14, 2025</div>
+            <div class="edu-title">MATA TECHNOLOGIES INC.</div>
+            <button class="edu-popout" type="button" data-modal="mata" aria-label="Open details">
+              <img src="images/popout.png" alt="">
+            </button>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-year">November 15, 2025</div>
+            <div class="edu-title">T.A.R.S.I.E.R 117</div>
+            <button class="edu-popout" type="button" data-modal="tarsier" aria-label="Open details">
+              <img src="images/popout.png" alt="">
+            </button>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-year">NOVEMBER 12–15, 2025</div>
+            <div class="edu-title">JOURNAL</div>
+            <button class="edu-popout" type="button" data-modal="journal" aria-label="Open details">
+              <img src="images/popout.png" alt="">
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PROJECTS (FULL PAGE) ========== -->
+    <section id="projects" class="full-section">
+        <div class="section-header">
+          <div class="section-title">
+            <span></span> Certifications
+          </div>
+        </div>
+
+        <div class="projects-grid">
+        <!-- CERT 1 -->
+        <div class="project-card">
+          <div class="project-thumb cert-thumb">
+            <img class="zoomable" src="images/cert1.jpg" alt="Certification #1">
+          </div>
+          <div class="project-title">CodeChum</div>
+        </div>
+
+        <!-- CERT 2 -->
+        <div class="project-card">
+          <div class="project-thumb cert-thumb">
+            <img class="zoomable" src="images/cert2.jpg" alt="Certification #2">
+          </div>
+          <div class="project-title">Cisco Networking Academy</div>
+        </div>
+
+        <!-- CERT 3 -->
+        <div class="project-card">
+          <div class="project-thumb cert-thumb">
+            <img class="zoomable" src="images/cert2.jpg" alt="Certification #3">
+          </div>
+          <div class="project-title">Certification #3</div>
+        </div>
+      </div>
+
+</section>
+
+
+      <!-- ========== CONTACT (FULL PAGE) ========== -->
+      <section id="contact" class="full-section contact-section">
+          <div class="contact-wrap">
+            <h2 class="contact-title">CONTACT</h2>
+            <div class="contact-underline"></div>
+            <p class="contact-subtitle">Let’s connect — feel free to reach out.</p>
+
+            <div class="contact-actions">
+              <!-- Email -->
+              <a class="contact-pill"
+                href="mailto:keithhaven.deocariza@hcdc.edu.ph"
+                aria-label="Email Keith">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z" fill="currentColor"/>
+                </svg>
+                <span>keithhaven.deocariza@hcdc.edu.ph</span>
+              </a>
+
+              <!-- Facebook -->
+              <a class="contact-pill"
+                href="https://www.facebook.com/keithaven.deoc"
+                target="_blank" rel="noopener"
+                aria-label="Open Keith's Facebook">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.7-1.6h1.5V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.2v3H10v8h3.5Z" fill="currentColor"/>
+                </svg>
+                <span>Facebook</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js" defer></script>
+  <script src="lightbox.js" defer></script>
+
+
+
+  <!-- ===================== MODALS (PUT ALL HERE) ===================== -->
+
+  <!-- UPBI -->
+  <div class="modal-backdrop" id="modal-upbi" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="UP BUSINESS INCUBATOR FOR IT">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h2 class="modal-title">UP BUSINESS INCUBATOR FOR IT</h2>
+      <div class="modal-meta">November 12, 2025</div>
+      <p class="modal-desc">The visit introduced us to how business incubators support startups through mentorship, training, and collaboration. It highlighted the role of innovation hubs in helping ideas grow into sustainable technology solutions.</p>
+      <div class="modal-photos">
+        <img src="images/up2.jpg" alt="">
+        <img src="images/up1.jpeg" alt="">
+        <img src="images/up3.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- RIVAN -->
+  <div class="modal-backdrop" id="modal-rivan" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="RIVAN IT CEBU">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h2 class="modal-title">RIVAN IT CEBU</h2>
+      <div class="modal-meta">November 13, 2025</div>
+      <p class="modal-desc">Our visit to Rivan IT Cebu highlighted the importance of networking and hands-on training in the IT industry. The session emphasized building technical skills while developing connections essential for professional growth.</p>
+      <div class="modal-photos">
+        <img src="images/r2.jpeg" alt="">
+        <img src="images/r1.jpeg" alt="">
+        <img src="images/r3.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- DYNATA -->
+  <div class="modal-backdrop" id="modal-dynata" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="DYNATA PHILIPPINES INC.">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h2 class="modal-title">DYNATA PHILIPPINES INC.</h2>
+      <div class="modal-meta">November 13, 2025</div>
+      <p class="modal-desc">At Dynata Philippines, we gained insight into how data analytics and market research support business decisions. The visit also emphasized the importance of data privacy and structured research processes.</p>
+      <div class="modal-photos">
+        <img src="images/dy1.jpeg" alt="">
+        <img src="images/dy2.jpeg" alt="">
+        <img src="images/dy3.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- MATA -->
+  <div class="modal-backdrop" id="modal-mata" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="MATA TECHNOLOGIES INC.">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h2 class="modal-title">MATA TECHNOLOGIES INC.</h2>
+      <div class="modal-meta">November 14, 2025</div>
+      <p class="modal-desc">The visit to Mata Technologies showcased the use of virtual tours and interactive mapping in real estate and tourism. It demonstrated how virtual reality enhances user experience and digital exploration.</p>
+      <div class="modal-photos">
+        <img src="images/mata2.jpeg" alt="">
+        <img src="images/mata1.jpeg" alt="">
+        <img src="images/mata3.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- TARSIER -->
+  <div class="modal-backdrop" id="modal-tarsier" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="T.A.R.S.I.E.R 117">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h2 class="modal-title">T.A.R.S.I.E.R 117</h2>
+      <div class="modal-meta">November 15, 2025</div>
+      <p class="modal-desc">Our visit highlighted the importance of emergency response services in ensuring public safety. We learned how T.A.R.S.I.E.R. 117 operates continuously using trained responders and modern monitoring systems.</p>
+      <div class="modal-photos">
+        <img src="images/tar2.jpeg" alt="">
+        <img src="images/tar1.jpeg" alt="">
+        <img src="images/tar3.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="modal-backdrop" id="modal-journal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="JOURNAL">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <h2 class="modal-title">JOURNAL</h2>
+      <div class="modal-meta">November 12–15, 2025</div>
+      <p class="modal-desc">The educational tour provided exposure to various IT-related organizations and real-world applications. Each visit offered practical lessons that contributed to our academic and professional development.</p>
+      <div class="modal-photos">
+        <img src="images/j6.jpeg" alt="">
+        <img src="images/j1.jpeg" alt="">
+        <img src="images/j2.jpeg" alt="">
+        <img src="images/j3.jpeg" alt="">
+        <img src="images/j4.jpeg" alt="">
+        <img src="images/j5.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+<div class="image-lightbox" id="image-lightbox" aria-hidden="true">
+  <button class="image-lightbox-close" aria-label="Close image">×</button>
+  <img id="image-lightbox-img" src="" alt="Expanded view">
+</div>
+
+
+</body>
+</html>
