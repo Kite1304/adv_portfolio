@@ -6,6 +6,7 @@
 @import url("./hero.css");
 
 @import url("./about.css");
+@import url("./skills.css");
 @import url("./education.css");
 @import url("./projects.css");
 @import url("./contact.css");
@@ -14,118 +15,149 @@
 @import url("./animations.css");
 
 /* ===== GLOBAL RESPONSIVE / SAFETY RULES ===== */
-*, *::before, *::after { box-sizing: border-box; }
 
-html, body { width: 100%; overflow-x: hidden; }
-
-img { max-width: 100%; height: auto; display: block; }
-
-
-/* Keep EDU tour position */
-#education-tour .section-header{
-  margin-top: -50px;
-  margin-bottom: 70px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/* About should be moved up, but not as much */
-#about .section-header{
-  margin-top: 5px;   /* try -10px to -20px */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
-/* Certifications can match EDU or slightly less */
-#projects .section-header{
-  margin-top: 50px;   /* or -40px if you want */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* Certifications: stop vertical-centering and align content like Educational Tour */
-#projects.full-section{
-  justify-content: flex-start;  /* if .full-section is flex */
+/* ===== FIXED NAVBAR ===== */
+
+:root {
+  --nav-h: 90px;
 }
 
-/* Move ONLY the Certifications title/header up like EDU Tour */
-#projects .section-header{
-  margin-top: 65px !important;
-  margin-bottom: 50px; /* same spacing as EDU Tour */
+@media (max-width: 900px) {
+  :root {
+    --nav-h: 78px;
+  }
 }
 
-/* ===== Make section borders visible even on dark gradients ===== */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.page {
+  padding-top: var(--nav-h);
+}
+
+section,
+header {
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+
+/* ===== SECTION BORDER / VISUAL SEPARATION ===== */
+
 .full-section {
-  /* keep your current background if you want */
-  border: 1px solid rgba(148,163,184,0.18);
-
-  /* adds a second "border" that stays visible on similar backgrounds */
-  outline: 1px solid rgba(56,189,248,0.10);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  outline: 1px solid rgba(34, 211, 238, 0.1);
   outline-offset: 1px;
-
-  /* adds an inner stroke for extra separation */
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,0.04),
-    0 18px 50px rgba(0,0,0,0.35);
-}
-
-/* Optional: make the border a bit stronger on hover/focus sections */
-.full-section:hover {
-  border-color: rgba(56,189,248,0.25);
-  outline-color: rgba(56,189,248,0.16);
-}
-
-.full-section {
   background-clip: padding-box;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
-/* Remove the section border/outline ONLY on Hero + Contact */
+.full-section:hover {
+  border-color: rgba(34, 211, 238, 0.28);
+  outline-color: rgba(34, 211, 238, 0.18);
+}
+
+/* Remove border from hero and contact */
 #hero.full-section,
-#contact.full-section{
+#contact.full-section {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
 }
 
+/* ===== SECTION POSITIONING ===== */
 
-/* ===== CONTACT (centered, pill buttons with icons) ===== */
-#contact.contact-section{
+#education-tour .section-header {
+  margin-top: -50px;
+  margin-bottom: 70px;
+}
+
+#about .section-header {
+  margin-top: 5px;
+}
+
+#projects.full-section {
+  justify-content: flex-start;
+}
+
+#projects .section-header {
+  margin-top: 65px !important;
+  margin-bottom: 50px;
+}
+
+/* ===== CONTACT ===== */
+
+#contact.contact-section {
   display: flex;
   align-items: center;
 }
 
-#contact .contact-wrap{
+#contact .contact-wrap {
   width: min(980px, 92vw);
   margin: 0 auto;
   text-align: center;
 }
 
-#contact .contact-title{
+#contact .contact-title {
   margin: 0;
   font-size: 44px;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-strong);
 }
 
-#contact .contact-underline{
+#contact .contact-underline {
   width: 90px;
-  height: 2px;
+  height: 3px;
   margin: 14px auto 16px;
-  background: rgba(148, 163, 184, 0.22);
+  background: var(--accent);
   border-radius: 999px;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.6);
 }
 
-#contact .contact-subtitle{
+#contact .contact-subtitle {
   margin: 0 0 26px;
   font-size: 16px;
   color: rgba(226, 232, 240, 0.75);
 }
 
-#contact .contact-actions{
+#contact .contact-actions {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 16px;
+
   flex-wrap: wrap;
 }
 
-#contact .contact-pill{
+#contact .contact-pill {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -133,286 +165,195 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 14px 18px;
   border-radius: 999px;
 
-  color: rgba(226, 232, 240, 0.85);
+  color: rgba(226, 232, 240, 0.9);
   text-decoration: none;
 
   background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
-#contact .contact-pill:hover{
+#contact .contact-pill:hover {
   transform: translateY(-2px);
-  border-color: rgba(56, 189, 248, 0.35);
-  background: rgba(56, 189, 248, 0.08);
-  box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
 }
 
-#contact .contact-icon{
+#contact .contact-icon {
   width: 22px;
   height: 22px;
   opacity: 0.9;
 }
 
-/* Bigger cert titles (only inside Certifications section) */
-#projects .project-title{
-  font-size: 16px;        /* try 17px if you want bolder */
+/* ===== CERTIFICATIONS ===== */
+
+#projects .project-title {
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
   margin-top: 6px;
   text-align: center;
-  color: #e5e7eb;
+  color: var(--text);
 }
 
-#projects .project-card{
-  align-items: center; /* centers the title block horizontally */
-}
-
-/* ===== MOBILE / TABLET RESPONSIVE ===== */
-@media (max-width: 900px) {
-  .content-wrapper{
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .about-media{ justify-self: center; }
-  .about-img{ width: min(320px, 90vw); }
-
-  .projects-grid{ grid-template-columns: 1fr; }
-  .edu-timeline{ grid-template-columns: 1fr; }
-
-  .section-title{ font-size: 24px; }
-}
-
-@media (max-width: 700px){
-  .nav-links-main{
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: flex-end;
-  }
+#projects .project-card {
+  align-items: center;
 }
 
 /* ===== HAMBURGER BUTTON ===== */
-.nav-toggle{
+
+.nav-toggle {
   display: none;
+
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(148,163,184,0.18);
-  background: rgba(255,255,255,0.04);
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 14px;
+
   cursor: pointer;
 
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   gap: 6px;
 }
 
-.nav-toggle span{
+.nav-toggle span {
   display: block;
-  width: 18px;
+
+  width: 24px;
   height: 2px;
-  background: rgba(226,232,240,0.9);
+
   border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* ===== MOBILE NAV ===== */
-@media (max-width: 800px){
-  .nav-toggle{ display: inline-flex; }
 
-  /* hide links by default on mobile */
-  .nav-links-main{
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links-main {
     display: none;
+
     position: absolute;
-    top: 70px;           /* adjust if your nav height differs */
+    top: 70px;
     right: 18px;
+
     width: min(260px, 90vw);
     padding: 12px;
 
     border-radius: 16px;
-    border: 1px solid rgba(148,163,184,0.18);
-    background: rgba(15,23,42,0.92);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+
+    background: rgba(15, 23, 42, 0.92);
     backdrop-filter: blur(10px);
 
     flex-direction: column;
     gap: 10px;
   }
 
-  /* show when open */
-  .nav-links-main.is-open{
+  .nav-links-main.is-open {
     display: flex;
   }
 }
 
-/* hamburger button */
-.nav-toggle{
-  display: none; /* (keep if you already hide it on desktop) */
-}
-
-/* show it on small screens */
-@media (max-width: 900px){
-  .nav-toggle{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;   /* ✅ centers the group */
-    align-items: center;
-    gap: 6px;                  /* ✅ controls spacing between lines */
-  }
-}
-
-/* each line */
-.nav-toggle span{
-  display: block;
-  width: 24px;
-  height: 2px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.85);
-}
-
-.top-nav{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 9999;
-}
-
-.page{
-  padding-top: 90px; /* adjust if needed */
-}
-
-section {
-  scroll-margin-top: 90px; /* ✅ fixes anchor jumps */
-}
+/* ===== MOBILE / TABLET RESPONSIVE ===== */
 
 @media (max-width: 900px) {
+  .content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-media {
+    justify-self: center;
+  }
+
+  .about-img {
+    width: min(320px, 90vw);
+  }
+
+  .projects-grid,
+  .edu-timeline {
+    grid-template-columns: 1fr;
+  }
+
   section {
-    padding-top: 100px; /* pushes content below fixed nav */
+    padding-top: 100px;
   }
-}
 
-:root{
-  --nav-h: 90px; /* desktop nav height */
-}
+  .section-title {
+    font-size: 24px;
+  }
 
-/* smaller nav height on phones */
-@media (max-width: 900px){
-  :root{ --nav-h: 78px; }
-}
-
-/* anchor fix for ALL sections */
-section, header{
-  scroll-margin-top: calc(var(--nav-h) + 12px);
-}
-
-/* push ALL content below the fixed navbar (but only once, not per section) */
-.page{
-  padding-top: var(--nav-h);
-}
-
-.top-nav{
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
-}
-
-/* ===============================
-   MOBILE FIX: SECTION TITLE OVERFLOW
-   =============================== */
-@media (max-width: 900px) {
   #education-tour .section-title {
-    white-space: normal;        /* allow wrapping */
-    font-size: 24px;            /* smaller on mobile */
-    letter-spacing: 0.08em;     /* reduce spacing */
+    white-space: normal;
+    font-size: 24px;
+    letter-spacing: 0.08em;
     line-height: 1.1;
-    max-width: 92vw;            /* keep inside screen */
-    overflow-wrap: anywhere;    /* safety for long words */
+    max-width: 92vw;
+    overflow-wrap: anywhere;
   }
 
   #education-tour .section-header {
-    width: 100%;                /* prevent cut-off */
+    width: 100%;
     margin-left: 16px;
     margin-right: 16px;
   }
 }
 
-/* =========================
-   MOBILE FIXES (<= 600px)
-   - popout icon position
-   - section titles not overflowing
-   ========================= */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  .nav-links-main {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+}
 
-  /* Fix section titles cutting off (Certifications, Educational Tour, etc.) */
-  .section-title{
+@media (max-width: 600px) {
+  .section-title {
     font-size: 24px !important;
     letter-spacing: 0.08em !important;
-    white-space: normal !important;   /* allow wrap */
+    white-space: normal !important;
     line-height: 1.1;
-    max-width: 92vw;                  /* keeps it inside screen */
+    max-width: 92vw;
   }
 
-  /* If you want CERTIFICATIONS specifically smaller */
-  #projects .section-title{
+  #projects .section-title {
     font-size: 22px !important;
   }
 
-  /* Popout icon stays aligned in the top-right of each edu card */
-  .edu-item{
-    padding-right: 72px; /* makes space so text doesn't collide with icon */
+  .edu-item {
+    padding-right: 72px;
   }
 
-  .edu-popout{
+  .edu-popout {
     top: 12px !important;
     right: 12px !important;
+
     width: 46px !important;
     height: 46px !important;
+
     border-radius: 14px !important;
   }
 
-  .edu-popout img{
+  .edu-popout img {
     width: 22px !important;
     height: 22px !important;
-  }
-}
-
-/* =========================
-   FIX: Modal X overlaps title (mobile + all sizes)
-   ========================= */
-
-/* Make sure the modal is the positioning parent */
-.modal{
-  position: relative;
-}
-
-/* Keep the close button in the top-right */
-.modal-close{
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 5;
-}
-
-/* Reserve space for the X so the title can't go under it */
-.modal-title{
-  padding-right: 64px; /* space for the X button */
-  line-height: 1.15;
-  word-break: break-word;
-}
-
-/* Extra safety on small screens */
-@media (max-width: 600px){
-  .modal-close{
-    top: 12px;
-    right: 12px;
-  }
-
-  .modal-title{
-    padding-right: 72px; /* a bit more room on mobile */
-    font-size: 22px;     /* optional: helps long titles fit */
   }
 }

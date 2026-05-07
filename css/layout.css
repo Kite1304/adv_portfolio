@@ -14,23 +14,35 @@
 main {
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 90px;
 }
+
+/* ===================== SECTIONS ===================== */
 
 section {
   border-radius: var(--radius-xl);
-  padding: 22px 20px 20px;
-  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.7), #020617);
+  padding: 60px 40px;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(15, 23, 42, 0.7),
+      #020617
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.03);
+
+  box-shadow: var(--shadow-soft);
 }
 
-@media (min-width: 768px) {
+@media (max-width: 768px) {
   section {
-    padding: 24px 26px 22px;
+    padding: 48px 22px;
   }
 }
 
 .full-section {
   min-height: calc(100vh - 80px);
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -38,47 +50,67 @@ section {
 
 .full-section .section-header,
 .full-section .hero-main {
-  margin-bottom: 18px;
+  margin-bottom: 26px;
 }
 
-/* Shared section header styles */
+/* ===================== SECTION HEADERS ===================== */
+
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 16px;
+
+  margin-bottom: 30px;
 }
 
 .section-title {
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+
   color: var(--muted);
+
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .section-title span {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
+
   border-radius: 999px;
+
   background: var(--accent);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.7);
 }
 
 .section-subtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
-/* Footer */
+/* ===================== TYPOGRAPHY ===================== */
+
+h1,
+h2,
+h3 {
+  color: var(--text-strong);
+}
+
+p {
+  line-height: 1.8;
+}
+
+/* ===================== FOOTER ===================== */
+
 footer {
   margin-top: 24px;
   font-size: 11px;
   text-align: right;
   color: var(--muted);
 }
-
